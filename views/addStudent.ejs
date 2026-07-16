@@ -1,0 +1,205 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h3 class="fw-bold mb-0"><i class="bi bi-person-plus me-2 text-primary"></i>Add New Student</h3>
+    <a href="/students" class="btn btn-outline-secondary rounded-pill px-4 hover-lift">
+        <i class="bi bi-arrow-left me-1"></i> Back to List
+    </a>
+</div>
+
+<div class="card border-0 material-shadow rounded-4 mb-5">
+    <div class="card-body p-5">
+        <form action="/students" method="POST" class="needs-validation" novalidate>
+            
+            <!-- Personal Information -->
+            <h5 class="fw-bold mb-4 text-primary border-bottom pb-2"><i class="bi bi-person me-2"></i>Personal Information</h5>
+            <div class="row g-4 mb-5">
+                <div class="col-md-4">
+                    <div class="form-floating">
+                        <input type="text" class="form-control bg-light" id="studentId" name="studentId" placeholder="Student ID" value="<%= student.studentId || '' %>" required>
+                        <label for="studentId">Student ID *</label>
+                        <div class="invalid-feedback">Student ID is required.</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-floating">
+                        <input type="text" class="form-control bg-light" id="firstName" name="firstName" placeholder="First Name" value="<%= student.firstName || '' %>" required>
+                        <label for="firstName">First Name *</label>
+                        <div class="invalid-feedback">First name is required.</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-floating">
+                        <input type="text" class="form-control bg-light" id="lastName" name="lastName" placeholder="Last Name" value="<%= student.lastName || '' %>" required>
+                        <label for="lastName">Last Name *</label>
+                        <div class="invalid-feedback">Last name is required.</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-floating">
+                        <select class="form-select bg-light" id="gender" name="gender" required>
+                            <option value="" disabled <%= !student.gender ? 'selected' : '' %>>Select Gender</option>
+                            <option value="Male" <%= student.gender === 'Male' ? 'selected' : '' %>>Male</option>
+                            <option value="Female" <%= student.gender === 'Female' ? 'selected' : '' %>>Female</option>
+                            <option value="Other" <%= student.gender === 'Other' ? 'selected' : '' %>>Other</option>
+                        </select>
+                        <label for="gender">Gender *</label>
+                        <div class="invalid-feedback">Please select a gender.</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-floating">
+                        <input type="date" class="form-control bg-light" id="dateOfBirth" name="dateOfBirth" value="<%= student.dateOfBirth ? new Date(student.dateOfBirth).toISOString().split('T')[0] : '' %>" required>
+                        <label for="dateOfBirth">Date of Birth *</label>
+                        <div class="invalid-feedback">Date of birth is required.</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-floating">
+                        <select class="form-select bg-light" id="bloodGroup" name="bloodGroup" required>
+                            <option value="" disabled <%= !student.bloodGroup ? 'selected' : '' %>>Select Blood Group</option>
+                            <option value="A+" <%= student.bloodGroup === 'A+' ? 'selected' : '' %>>A+</option>
+                            <option value="A-" <%= student.bloodGroup === 'A-' ? 'selected' : '' %>>A-</option>
+                            <option value="B+" <%= student.bloodGroup === 'B+' ? 'selected' : '' %>>B+</option>
+                            <option value="B-" <%= student.bloodGroup === 'B-' ? 'selected' : '' %>>B-</option>
+                            <option value="AB+" <%= student.bloodGroup === 'AB+' ? 'selected' : '' %>>AB+</option>
+                            <option value="AB-" <%= student.bloodGroup === 'AB-' ? 'selected' : '' %>>AB-</option>
+                            <option value="O+" <%= student.bloodGroup === 'O+' ? 'selected' : '' %>>O+</option>
+                            <option value="O-" <%= student.bloodGroup === 'O-' ? 'selected' : '' %>>O-</option>
+                        </select>
+                        <label for="bloodGroup">Blood Group *</label>
+                        <div class="invalid-feedback">Blood group is required.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Academic Information -->
+            <h5 class="fw-bold mb-4 text-primary border-bottom pb-2"><i class="bi bi-book me-2"></i>Academic Information</h5>
+            <div class="row g-4 mb-5">
+                <div class="col-md-4">
+                    <div class="form-floating">
+                        <select class="form-select bg-light" id="department" name="department" required>
+                            <option value="" disabled <%= !student.department ? 'selected' : '' %>>Select Department</option>
+                            <option value="Computer Science" <%= student.department === 'Computer Science' ? 'selected' : '' %>>Computer Science</option>
+                            <option value="Information Technology" <%= student.department === 'Information Technology' ? 'selected' : '' %>>Information Technology</option>
+                            <option value="Mechanical" <%= student.department === 'Mechanical' ? 'selected' : '' %>>Mechanical</option>
+                            <option value="Electrical" <%= student.department === 'Electrical' ? 'selected' : '' %>>Electrical</option>
+                            <option value="Civil" <%= student.department === 'Civil' ? 'selected' : '' %>>Civil</option>
+                            <option value="Business" <%= student.department === 'Business' ? 'selected' : '' %>>Business</option>
+                        </select>
+                        <label for="department">Department *</label>
+                        <div class="invalid-feedback">Department is required.</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-floating">
+                        <select class="form-select bg-light" id="year" name="year" required>
+                            <option value="" disabled <%= !student.year ? 'selected' : '' %>>Select Year</option>
+                            <option value="1st Year" <%= student.year === '1st Year' ? 'selected' : '' %>>1st Year</option>
+                            <option value="2nd Year" <%= student.year === '2nd Year' ? 'selected' : '' %>>2nd Year</option>
+                            <option value="3rd Year" <%= student.year === '3rd Year' ? 'selected' : '' %>>3rd Year</option>
+                            <option value="4th Year" <%= student.year === '4th Year' ? 'selected' : '' %>>4th Year</option>
+                        </select>
+                        <label for="year">Academic Year *</label>
+                        <div class="invalid-feedback">Academic year is required.</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-floating">
+                        <select class="form-select bg-light" id="status" name="status" required>
+                            <option value="Active" <%= student.status === 'Active' ? 'selected' : '' %>>Active</option>
+                            <option value="Inactive" <%= student.status === 'Inactive' ? 'selected' : '' %>>Inactive</option>
+                            <option value="Graduated" <%= student.status === 'Graduated' ? 'selected' : '' %>>Graduated</option>
+                            <option value="Suspended" <%= student.status === 'Suspended' ? 'selected' : '' %>>Suspended</option>
+                        </select>
+                        <label for="status">Status *</label>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-floating">
+                        <input type="date" class="form-control bg-light" id="admissionDate" name="admissionDate" value="<%= student.admissionDate ? new Date(student.admissionDate).toISOString().split('T')[0] : '' %>">
+                        <label for="admissionDate">Admission Date</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact & Address -->
+            <h5 class="fw-bold mb-4 text-primary border-bottom pb-2"><i class="bi bi-geo-alt me-2"></i>Contact & Address</h5>
+            <div class="row g-4 mb-5">
+                <div class="col-md-6">
+                    <div class="form-floating">
+                        <input type="email" class="form-control bg-light" id="email" name="email" placeholder="Email Address" value="<%= student.email || '' %>" required>
+                        <label for="email">Email Address *</label>
+                        <div class="invalid-feedback">Valid email is required.</div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-floating">
+                        <input type="tel" class="form-control bg-light" id="phone" name="phone" pattern="[0-9]{10}" placeholder="Phone Number" value="<%= student.phone || '' %>" required>
+                        <label for="phone">Phone Number (10 digits) *</label>
+                        <div class="invalid-feedback">Valid 10-digit phone number is required.</div>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="form-floating">
+                        <textarea class="form-control bg-light" id="address" name="address" placeholder="Address" style="height: 100px" required><%= student.address || '' %></textarea>
+                        <label for="address">Full Address *</label>
+                        <div class="invalid-feedback">Address is required.</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-floating">
+                        <input type="text" class="form-control bg-light" id="city" name="city" placeholder="City" value="<%= student.city || '' %>" required>
+                        <label for="city">City *</label>
+                        <div class="invalid-feedback">City is required.</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-floating">
+                        <input type="text" class="form-control bg-light" id="state" name="state" placeholder="State" value="<%= student.state || '' %>" required>
+                        <label for="state">State *</label>
+                        <div class="invalid-feedback">State is required.</div>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="form-floating">
+                        <input type="text" class="form-control bg-light" id="country" name="country" placeholder="Country" value="<%= student.country || 'USA' %>" required>
+                        <label for="country">Country *</label>
+                        <div class="invalid-feedback">Country is required.</div>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="form-floating">
+                        <input type="text" class="form-control bg-light" id="zipCode" name="zipCode" placeholder="Zip Code" value="<%= student.zipCode || '' %>" required>
+                        <label for="zipCode">Zip Code *</label>
+                        <div class="invalid-feedback">Zip Code is required.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Guardian Information -->
+            <h5 class="fw-bold mb-4 text-primary border-bottom pb-2"><i class="bi bi-shield-check me-2"></i>Guardian Information</h5>
+            <div class="row g-4 mb-5">
+                <div class="col-md-6">
+                    <div class="form-floating">
+                        <input type="text" class="form-control bg-light" id="guardianName" name="guardianName" placeholder="Guardian Name" value="<%= student.guardianName || '' %>" required>
+                        <label for="guardianName">Guardian Name *</label>
+                        <div class="invalid-feedback">Guardian name is required.</div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-floating">
+                        <input type="tel" class="form-control bg-light" id="guardianPhone" name="guardianPhone" pattern="[0-9]{10}" placeholder="Guardian Phone" value="<%= student.guardianPhone || '' %>" required>
+                        <label for="guardianPhone">Guardian Phone (10 digits) *</label>
+                        <div class="invalid-feedback">Valid 10-digit guardian phone number is required.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-end gap-3 pt-3 border-top">
+                <button type="reset" class="btn btn-light btn-lg px-4 rounded-pill border">Reset</button>
+                <button type="submit" class="btn btn-primary btn-lg px-5 rounded-pill material-shadow hover-lift">
+                    <i class="bi bi-save me-2"></i>Save Student
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

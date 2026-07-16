@@ -1,0 +1,58 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary material-shadow-sm sticky-top">
+    <div class="container-fluid px-4">
+        <a class="navbar-brand d-flex align-items-center" href="/">
+            <i class="bi bi-mortarboard-fill fs-3 me-2"></i>
+            <span class="fw-bold">EduManage</span>
+        </a>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link px-3" href="/"><i class="bi bi-speedometer2 me-1"></i> Dashboard</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link px-3" href="/students"><i class="bi bi-people-fill me-1"></i> Students</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link px-3" href="/students/new"><i class="bi bi-person-plus-fill me-1"></i> Add Student</a>
+                </li>
+            </ul>
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#aboutModal"><i class="bi bi-info-circle me-1"></i> About</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- About Modal -->
+<div class="modal fade" id="aboutModal" tabindex="-1" aria-labelledby="aboutModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 material-shadow">
+      <div class="modal-header bg-primary text-white border-0">
+        <h5 class="modal-title" id="aboutModalLabel"><i class="bi bi-info-circle-fill me-2"></i>About Project</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body py-4">
+        <div class="text-center mb-3">
+            <i class="bi bi-mortarboard-fill text-primary" style="font-size: 3rem;"></i>
+        </div>
+        <h4 class="text-center fw-bold mb-3">Student Management System</h4>
+        <p class="text-muted text-center">A comprehensive, internship-level CRUD application built with Node.js, Express, MongoDB, and Bootstrap 5.</p>
+        <hr>
+        <ul class="list-unstyled mb-0">
+            <li class="mb-2"><i class="bi bi-check2-circle text-success me-2"></i> MVC Architecture</li>
+            <li class="mb-2"><i class="bi bi-check2-circle text-success me-2"></i> Material Design UI</li>
+            <li class="mb-2"><i class="bi bi-check2-circle text-success me-2"></i> Advanced Search & Filtering</li>
+            <li><i class="bi bi-check2-circle text-success me-2"></i> Fully Responsive</li>
+        </ul>
+      </div>
+      <div class="modal-footer border-0">
+        <button type="button" class="btn btn-primary rounded-pill px-4" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>

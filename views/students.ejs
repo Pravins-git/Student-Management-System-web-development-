@@ -1,0 +1,187 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h3 class="fw-bold mb-0"><i class="bi bi-people me-2 text-primary"></i>Students Directory</h3>
+    <a href="/students/new" class="btn btn-primary rounded-pill px-4 material-shadow hover-lift">
+        <i class="bi bi-plus-lg me-1"></i> Add Student
+    </a>
+</div>
+
+<!-- Filters and Search -->
+<div class="card border-0 material-shadow rounded-4 mb-4">
+    <div class="card-body p-4">
+        <form action="/students" method="GET" class="row g-3 align-items-end">
+            <!-- Search -->
+            <div class="col-md-4">
+                <label for="search" class="form-label text-muted small fw-bold mb-1">Search</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-light border-end-0"><i class="bi bi-search"></i></span>
+                    <input type="text" class="form-control bg-light border-start-0 ps-0" id="search" name="search" placeholder="Name, ID, Email..." value="<%= searchQuery %>">
+                </div>
+            </div>
+            
+            <!-- Filter: Department -->
+            <div class="col-md-2">
+                <label for="department" class="form-label text-muted small fw-bold mb-1">Department</label>
+                <select class="form-select bg-light" id="department" name="department">
+                    <option value="">All</option>
+                    <option value="Computer Science" <%= filters.department === 'Computer Science' ? 'selected' : '' %>>Computer Science</option>
+                    <option value="Information Technology" <%= filters.department === 'Information Technology' ? 'selected' : '' %>>Information Technology</option>
+                    <option value="Mechanical" <%= filters.department === 'Mechanical' ? 'selected' : '' %>>Mechanical</option>
+                    <option value="Electrical" <%= filters.department === 'Electrical' ? 'selected' : '' %>>Electrical</option>
+                    <option value="Civil" <%= filters.department === 'Civil' ? 'selected' : '' %>>Civil</option>
+                    <option value="Business" <%= filters.department === 'Business' ? 'selected' : '' %>>Business</option>
+                </select>
+            </div>
+
+            <!-- Filter: Status -->
+            <div class="col-md-2">
+                <label for="status" class="form-label text-muted small fw-bold mb-1">Status</label>
+                <select class="form-select bg-light" id="status" name="status">
+                    <option value="">All</option>
+                    <option value="Active" <%= filters.status === 'Active' ? 'selected' : '' %>>Active</option>
+                    <option value="Inactive" <%= filters.status === 'Inactive' ? 'selected' : '' %>>Inactive</option>
+                    <option value="Graduated" <%= filters.status === 'Graduated' ? 'selected' : '' %>>Graduated</option>
+                    <option value="Suspended" <%= filters.status === 'Suspended' ? 'selected' : '' %>>Suspended</option>
+                </select>
+            </div>
+
+            <!-- Sort -->
+            <div class="col-md-2">
+                <label for="sort" class="form-label text-muted small fw-bold mb-1">Sort By</label>
+                <select class="form-select bg-light" id="sort" name="sort">
+                    <option value="createdAt:desc" <%= filters.sort === 'createdAt:desc' ? 'selected' : '' %>>Newest First</option>
+                    <option value="firstName:asc" <%= filters.sort === 'firstName:asc' ? 'selected' : '' %>>Name (A-Z)</option>
+                    <option value="firstName:desc" <%= filters.sort === 'firstName:desc' ? 'selected' : '' %>>Name (Z-A)</option>
+                    <option value="studentId:asc" <%= filters.sort === 'studentId:asc' ? 'selected' : '' %>>ID (Asc)</option>
+                </select>
+            </div>
+
+            <!-- Actions -->
+            <div class="col-md-2 d-grid gap-2 d-md-flex justify-content-md-end">
+                <button type="submit" class="btn btn-primary px-3 rounded-3"><i class="bi bi-funnel me-1"></i> Filter</button>
+                <a href="/students" class="btn btn-light px-3 rounded-3 text-secondary border"><i class="bi bi-arrow-counterclockwise"></i></a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Table -->
+<div class="card border-0 material-shadow rounded-4 mb-4">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="ps-4 border-0 text-uppercase small fw-bold text-muted">Student Info</th>
+                        <th class="border-0 text-uppercase small fw-bold text-muted">ID & Dept</th>
+                        <th class="border-0 text-uppercase small fw-bold text-muted">Contact</th>
+                        <th class="border-0 text-uppercase small fw-bold text-muted">Status</th>
+                        <th class="pe-4 text-end border-0 text-uppercase small fw-bold text-muted">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="border-top-0">
+                    <% if (students.length === 0) { %>
+                        <tr>
+                            <td colspan="5" class="text-center py-5 text-muted">
+                                <div class="empty-state py-5">
+                                    <i class="bi bi-search display-4 text-light mb-3"></i>
+                                    <h5>No students found</h5>
+                                    <p class="text-muted">Try adjusting your search or filter criteria.</p>
+                                    <a href="/students" class="btn btn-outline-primary rounded-pill mt-2 px-4">Clear Filters</a>
+                                </div>
+                            </td>
+                        </tr>
+                    <% } else { %>
+                        <% students.forEach(student => { %>
+                            <tr>
+                                <td class="ps-4 py-3">
+                                    <div class="d-flex align-items-center">
+                                        <div class="avatar-placeholder bg-primary text-white rounded-circle me-3 d-flex justify-content-center align-items-center fw-bold" style="width: 45px; height: 45px;">
+                                            <%= student.firstName.charAt(0) %><%= student.lastName.charAt(0) %>
+                                        </div>
+                                        <div>
+                                            <h6 class="mb-0 fw-bold text-dark"><%= student.fullName %></h6>
+                                            <small class="text-muted"><%= student.gender %> • <%= student.year %></small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="fw-bold text-dark"><%= student.studentId %></div>
+                                    <small class="text-muted"><%= student.department %></small>
+                                </td>
+                                <td>
+                                    <div><a href="mailto:<%= student.email %>" class="text-decoration-none text-dark"><i class="bi bi-envelope me-1 text-muted"></i><%= student.email %></a></div>
+                                    <small class="text-muted"><i class="bi bi-telephone me-1"></i><%= student.phone %></small>
+                                </td>
+                                <td>
+                                    <% if (student.status === 'Active') { %>
+                                        <span class="badge bg-success-subtle text-success rounded-pill px-3">Active</span>
+                                    <% } else if (student.status === 'Inactive') { %>
+                                        <span class="badge bg-secondary-subtle text-secondary rounded-pill px-3">Inactive</span>
+                                    <% } else if (student.status === 'Graduated') { %>
+                                        <span class="badge bg-info-subtle text-info rounded-pill px-3">Graduated</span>
+                                    <% } else { %>
+                                        <span class="badge bg-danger-subtle text-danger rounded-pill px-3"><%= student.status %></span>
+                                    <% } %>
+                                </td>
+                                <td class="pe-4 text-end">
+                                    <div class="btn-group shadow-sm rounded-pill">
+                                        <a href="/students/<%= student._id %>" class="btn btn-sm btn-light text-primary" data-bs-toggle="tooltip" title="View"><i class="bi bi-eye"></i></a>
+                                        <a href="/students/edit/<%= student._id %>" class="btn btn-sm btn-light text-warning" data-bs-toggle="tooltip" title="Edit"><i class="bi bi-pencil"></i></a>
+                                        <button type="button" class="btn btn-sm btn-light text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal<%= student._id %>" title="Delete">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <!-- Delete Modal for each student -->
+                            <div class="modal fade" id="deleteModal<%= student._id %>" tabindex="-1" aria-hidden="true">
+                                <div class="modal-dialog modal-dialog-centered">
+                                    <div class="modal-content border-0 material-shadow">
+                                        <div class="modal-header border-0">
+                                            <h5 class="modal-title text-danger fw-bold"><i class="bi bi-exclamation-triangle-fill me-2"></i>Confirm Deletion</h5>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                        </div>
+                                        <div class="modal-body text-center py-4">
+                                            <p class="mb-0 fs-5">Are you sure you want to delete</p>
+                                            <h4 class="fw-bold mt-2"><%= student.fullName %>?</h4>
+                                            <p class="text-muted small mt-2">This action cannot be undone.</p>
+                                        </div>
+                                        <div class="modal-footer border-0 justify-content-center bg-light">
+                                            <button type="button" class="btn btn-secondary rounded-pill px-4" data-bs-dismiss="modal">Cancel</button>
+                                            <form action="/students/<%= student._id %>?_method=DELETE" method="POST" class="d-inline">
+                                                <button type="submit" class="btn btn-danger rounded-pill px-4 material-shadow">Yes, Delete</button>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        <% }) %>
+                    <% } %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <!-- Pagination -->
+    <% if (totalPages > 1) { %>
+        <div class="card-footer bg-white border-top py-3 d-flex justify-content-between align-items-center rounded-bottom-4">
+            <span class="text-muted small">Showing page <%= currentPage %> of <%= totalPages %> (<%= totalStudents %> total)</span>
+            <nav aria-label="Page navigation">
+                <ul class="pagination pagination-sm mb-0">
+                    <li class="page-item <%= currentPage === 1 ? 'disabled' : '' %>">
+                        <a class="page-link rounded-start-pill px-3" href="/students?page=<%= currentPage - 1 %>&search=<%= searchQuery %>&department=<%= filters.department || '' %>&year=<%= filters.year || '' %>&status=<%= filters.status || '' %>&sort=<%= filters.sort || '' %>">Previous</a>
+                    </li>
+                    <% for(let i = 1; i <= totalPages; i++) { %>
+                        <li class="page-item <%= currentPage === i ? 'active' : '' %>">
+                            <a class="page-link" href="/students?page=<%= i %>&search=<%= searchQuery %>&department=<%= filters.department || '' %>&year=<%= filters.year || '' %>&status=<%= filters.status || '' %>&sort=<%= filters.sort || '' %>"><%= i %></a>
+                        </li>
+                    <% } %>
+                    <li class="page-item <%= currentPage === totalPages ? 'disabled' : '' %>">
+                        <a class="page-link rounded-end-pill px-3" href="/students?page=<%= currentPage + 1 %>&search=<%= searchQuery %>&department=<%= filters.department || '' %>&year=<%= filters.year || '' %>&status=<%= filters.status || '' %>&sort=<%= filters.sort || '' %>">Next</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    <% } %>
+</div>
